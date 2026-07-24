@@ -2,7 +2,8 @@ import { useState, useEffect, useCallback } from 'react';
 import Calculator from './components/Calculator';
 import HistoryPanel from './components/HistoryPanel';
 import { useCalculator } from './hooks/useCalculator';
-import { calculatorApi, HistoryItem } from './services/calculatorApi';
+import { calculatorApi } from './services/calculatorApi';
+import type { HistoryItem } from './services/calculatorApi';
 import { evaluateLocal } from './utils/mathEvaluator';
 import './App.css';
 

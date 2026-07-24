@@ -82,7 +82,6 @@ const Keypad: React.FC<KeypadProps> = ({
       {stdKeys.map((key, index) => {
         // Equal key has a span across columns in grid
         const isZero = key.label === '0';
-        const isEquals = key.label === '=';
         
         let gridClass = '';
         if (isZero && !isScientific) {
