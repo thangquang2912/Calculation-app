@@ -231,15 +231,9 @@ public class CalculatorService {
                         result = left * right;
                         break;
                     case "/":
-                        if (right == 0) {
-                            throw new ArithmeticException("Division by zero");
-                        }
                         result = left / right;
                         break;
                     case "%":
-                        if (right == 0) {
-                            throw new ArithmeticException("Modulo by zero");
-                        }
                         result = left % right;
                         break;
                     case "^":

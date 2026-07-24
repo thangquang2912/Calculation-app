@@ -37,13 +37,13 @@ class CalculatorControllerTests {
 
     @Test
     void testControllerErrorHandling() throws Exception {
-        CalculationRequest request = new CalculationRequest("5 / 0");
+        CalculationRequest request = new CalculationRequest("invalid(5)");
         mockMvc.perform(post("/api/calculate")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("ERROR"))
-                .andExpect(jsonPath("$.message").value("Division by zero"));
+                .andExpect(jsonPath("$.message").value("Unknown function or variable: invalid"));
     }
 
     @Test

@@ -65,8 +65,8 @@ class CalculationAppApplicationTests {
 
     @Test
     void testArithmeticExceptions() {
-        assertThrows(ArithmeticException.class, () -> calculatorService.evaluate("5 / 0"));
-        assertThrows(ArithmeticException.class, () -> calculatorService.evaluate("5 % 0"));
+        assertEquals(Double.POSITIVE_INFINITY, calculatorService.evaluate("5 / 0"));
+        assertEquals(Double.NaN, calculatorService.evaluate("5 % 0"));
     }
 
     @Test

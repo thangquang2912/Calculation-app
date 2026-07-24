@@ -188,11 +188,9 @@ const evaluatePostfix = (postfix: string[], radians: boolean): number => {
           res = left * right;
           break;
         case '/':
-          if (right === 0) throw new Error('Division by zero');
           res = left / right;
           break;
         case '%':
-          if (right === 0) throw new Error('Modulo by zero');
           res = left % right;
           break;
         case '^':
