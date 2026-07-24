@@ -41,6 +41,22 @@ function App() {
     localStorage.setItem('calc-scientific', String(isScientific));
   }, [isScientific]);
 
+  // Load persisted screen state on mount
+  useEffect(() => {
+    const savedExpr = localStorage.getItem('calc-expression');
+    const savedRes = localStorage.getItem('calc-result');
+    if (savedExpr) setExpression(savedExpr);
+    if (savedRes) setResult(savedRes);
+    // We only want this to run once on load, so we use empty dependencies
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Save screen state on changes
+  useEffect(() => {
+    localStorage.setItem('calc-expression', expression);
+    localStorage.setItem('calc-result', result);
+  }, [expression, result]);
+
   // Synchronize history logs
   const syncHistory = useCallback(async (onlineStatus: boolean) => {
     if (onlineStatus) {
