@@ -1,5 +1,5 @@
 # Root gitignore for Calculation monorepo
-
+#
 # Backend ignores
 backend/target/
 backend/.mvn/wrapper/maven-wrapper.jar
