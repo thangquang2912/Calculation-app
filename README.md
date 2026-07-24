@@ -39,7 +39,7 @@ The Spring Boot backend exposes the following endpoints (default base URL: `http
 - **Request Body**:
   ```json
   {
-    "expression": "sin(90) + sqrt(16) * 2 ^ 3",
+    "expression": "sin(90) + sqrt(25) * 2 ^ 3",
     "radians": false
   }
   ```
