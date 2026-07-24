@@ -30,7 +30,7 @@ public class CalculatorController {
         }
         
         try {
-            double result = calculatorService.evaluate(request.getExpression());
+            double result = calculatorService.evaluate(request.getExpression(), request.isRadians());
             
             // Format result to remove trailing decimals if it's an integer
             String formattedResult;

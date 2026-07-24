@@ -1,4 +1,4 @@
-export const evaluateLocal = (expression: string): number => {
+export const evaluateLocal = (expression: string, radians: boolean = false): number => {
   if (!expression || !expression.trim()) {
     throw new Error('Expression cannot be empty');
   }
@@ -10,7 +10,7 @@ export const evaluateLocal = (expression: string): number => {
 
   const tokens = tokenize(cleaned);
   const postfix = shuntingYard(tokens);
-  return evaluatePostfix(postfix);
+  return evaluatePostfix(postfix, radians);
 };
 
 const tokenize = (expr: string): string[] => {
@@ -133,7 +133,7 @@ const shuntingYard = (tokens: string[]): string[] => {
   return output;
 };
 
-const evaluatePostfix = (postfix: string[]): number => {
+const evaluatePostfix = (postfix: string[], radians: boolean): number => {
   const stack: number[] = [];
 
   const isFunction = (t: string) => ['sin', 'cos', 'tan', 'sqrt', 'log', 'ln'].includes(t);
@@ -150,13 +150,13 @@ const evaluatePostfix = (postfix: string[]): number => {
       let res = 0;
       switch (token) {
         case 'sin':
-          res = Math.sin((arg * Math.PI) / 180);
+          res = Math.sin(radians ? arg : (arg * Math.PI) / 180);
           break;
         case 'cos':
-          res = Math.cos((arg * Math.PI) / 180);
+          res = Math.cos(radians ? arg : (arg * Math.PI) / 180);
           break;
         case 'tan':
-          res = Math.tan((arg * Math.PI) / 180);
+          res = Math.tan(radians ? arg : (arg * Math.PI) / 180);
           break;
         case 'sqrt':
           if (arg < 0) throw new Error('Square root of negative number');

@@ -15,13 +15,13 @@ export const calculatorApi = {
   /**
    * Sends expression to Spring Boot server for execution.
    */
-  calculate: async (expression: string): Promise<CalculationResponse> => {
+  calculate: async (expression: string, radians: boolean = false): Promise<CalculationResponse> => {
     const response = await fetch(`${API_BASE}/calculate`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ expression }),
+      body: JSON.stringify({ expression, radians }),
     });
 
     if (!response.ok) {

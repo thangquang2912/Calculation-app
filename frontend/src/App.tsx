@@ -17,6 +17,7 @@ function App() {
   });
 
   const [isOnline, setIsOnline] = useState<boolean>(true);
+  const [isRadians, setIsRadians] = useState<boolean>(false);
   const [history, setHistory] = useState<HistoryItem[]>([]);
 
   const {
@@ -82,7 +83,7 @@ function App() {
 
     if (isOnline) {
       try {
-        const response = await calculatorApi.calculate(expression);
+        const response = await calculatorApi.calculate(expression, isRadians);
         if (response.status === 'SUCCESS' && response.result !== null) {
           // Format output to remove trailing decimals if it is an integer
           const resVal = response.result;
@@ -106,7 +107,7 @@ function App() {
 
   const performLocalEvaluation = () => {
     try {
-      const resVal = evaluateLocal(expression);
+      const resVal = evaluateLocal(expression, isRadians);
       const formatted = resVal === Math.floor(resVal) ? String(resVal) : String(resVal);
       setResult(formatted);
 
@@ -188,6 +189,8 @@ function App() {
               result={result}
               isScientific={isScientific}
               setIsScientific={setIsScientific}
+              isRadians={isRadians}
+              setIsRadians={setIsRadians}
               onKeyPress={handleKeyPress}
               onClear={handleClear}
               onDelete={handleDelete}

@@ -7,6 +7,10 @@ import java.util.*;
 public class CalculatorService {
 
     public double evaluate(String expression) {
+        return evaluate(expression, false);
+    }
+
+    public double evaluate(String expression, boolean radians) {
         if (expression == null || expression.trim().isEmpty()) {
             throw new IllegalArgumentException("Expression cannot be empty");
         }
@@ -18,7 +22,7 @@ public class CalculatorService {
         
         List<String> tokens = tokenize(cleaned);
         List<String> postfix = shuntingYard(tokens);
-        return evaluatePostfix(postfix);
+        return evaluatePostfix(postfix, radians);
     }
 
     private List<String> tokenize(String expr) {
@@ -166,7 +170,7 @@ public class CalculatorService {
         return !op.equals("^") && !op.equals("u-");
     }
 
-    private double evaluatePostfix(List<String> postfix) {
+    private double evaluatePostfix(List<String> postfix, boolean radians) {
         Stack<Double> stack = new Stack<>();
         
         for (String token : postfix) {
@@ -185,13 +189,13 @@ public class CalculatorService {
                 double result;
                 switch (token) {
                     case "sin":
-                        result = Math.sin(Math.toRadians(arg)); // use degrees for standard calculator feel
+                        result = Math.sin(radians ? arg : Math.toRadians(arg));
                         break;
                     case "cos":
-                        result = Math.cos(Math.toRadians(arg));
+                        result = Math.cos(radians ? arg : Math.toRadians(arg));
                         break;
                     case "tan":
-                        result = Math.tan(Math.toRadians(arg));
+                        result = Math.tan(radians ? arg : Math.toRadians(arg));
                         break;
                     case "sqrt":
                         if (arg < 0) throw new IllegalArgumentException("Square root of negative number");

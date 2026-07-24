@@ -6,6 +6,8 @@ interface CalculatorProps {
   result: string;
   isScientific: boolean;
   setIsScientific: (sci: boolean) => void;
+  isRadians: boolean;
+  setIsRadians: (rad: boolean) => void;
   onKeyPress: (value: string) => void;
   onClear: () => void;
   onDelete: () => void;
@@ -18,6 +20,8 @@ const Calculator: React.FC<CalculatorProps> = ({
   result,
   isScientific,
   setIsScientific,
+  isRadians,
+  setIsRadians,
   onKeyPress,
   onClear,
   onDelete,
@@ -39,13 +43,24 @@ const Calculator: React.FC<CalculatorProps> = ({
 
       {/* Mode selectors */}
       <div className="control-bar">
-        <button
-          type="button"
-          className={`mode-toggle-btn ${isScientific ? 'active' : ''}`}
-          onClick={() => setIsScientific(!isScientific)}
-        >
-          🧬 Scientific
-        </button>
+        <div style={{ display: 'flex', gap: '8px' }}>
+          <button
+            type="button"
+            className={`mode-toggle-btn ${isScientific ? 'active' : ''}`}
+            onClick={() => setIsScientific(!isScientific)}
+          >
+            🧬 Scientific
+          </button>
+          {isScientific && (
+            <button
+              type="button"
+              className="mode-toggle-btn active"
+              onClick={() => setIsRadians(!isRadians)}
+            >
+              {isRadians ? '📐 Rad' : '📐 Deg'}
+            </button>
+          )}
+        </div>
         <div className={`status-badge ${isOnline ? 'online' : 'offline'}`}>
           {isOnline ? '● Online Mode' : '○ Local Offline'}
         </div>
