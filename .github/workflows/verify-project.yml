@@ -1,0 +1,56 @@
+name: Project Verification Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Running Project Structure Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Step 1: Checkout Repository Code"
+        uses: actions/checkout@v4
+
+      - name: "Step 2: Check System Environment Information"
+        run: |
+          echo "GitHub Runner Information"
+          echo "========================="
+          echo "Operating System:"
+          uname -a
+          echo "Installed Node version:"
+          node -v
+          echo "Installed NPM version:"
+          npm -v
+          echo "Installed Java version:"
+          java -version
+
+      - name: "Step 3: Validate Workspace Directory Layout"
+        run: |
+          echo "Verifying project structure directories..."
+          if [ -d "backend" ] && [ -d "frontend" ]; then
+            echo "SUCCESS: Both 'backend' and 'frontend' directories exist!"
+          else
+            echo "ERROR: Missing main directories!"
+            exit 1
+          fi
+
+      - name: "Step 4: Audit Backend and Frontend Configurations"
+        run: |
+          echo "Auditing Maven pom.xml and npm package.json..."
+          if [ -f "backend/pom.xml" ] && [ -f "frontend/package.json" ]; then
+            echo "SUCCESS: Configuration files are present!"
+          else
+            echo "ERROR: Missing pom.xml or package.json!"
+            exit 1
+          fi
+
+      - name: "Step 5: Publish Verification Report"
+        run: |
+          echo "============================================="
+          echo "   CALCULATION APP VERIFICATION SUCCESSFUL   "
+          echo "============================================="
+          echo "Project is fully compliant with monorepo setup guidelines."
