@@ -1,5 +1,6 @@
 const API_BASE = 'http://localhost:8080/api';
 
+
 export interface HistoryItem {
   expression: string;
   result: string;
