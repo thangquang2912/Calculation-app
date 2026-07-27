@@ -3,6 +3,7 @@
 A full-stack calculator application featuring a Java Spring Boot backend and a React + TypeScript frontend, designed with a premium dark glassmorphism user interface.
 
 ## Project Structure
+
 - `/backend`: Spring Boot REST API
 - `/frontend`: React + TypeScript UI
 - `/docker-compose.yml`: Local multi-container environment launcher
