@@ -14,7 +14,7 @@ public class CalculatorService {
         if (expression == null || expression.trim().isEmpty()) {
             throw new IllegalArgumentException("Expression cannot be empty");
         }
-        
+        system.out.println("123");
         // Clean expression and replace constants
         String cleaned = expression.replaceAll("\\s+", "")
                                    .replaceAll("(?i)pi", String.valueOf(Math.PI))
