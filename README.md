@@ -46,7 +46,7 @@ The Spring Boot backend exposes the following endpoints (default base URL: `http
 - **Response Body (Success)**:
   ```json
   {
-    "result": 33.0,
+    "result": 35.0,
     "status": "SUCCESS",
     "message": null
   }
